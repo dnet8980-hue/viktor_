@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARYN - Платформа для создания и прохождения тестов</title>
+    <link rel="stylesheet" href="DARYN-app.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo" onclick="navigateTo('home')">
+                    <span class="logo-text">🎓 DARYN</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" onclick="navigateTo('home'); return false;">Главная</a></li>
+                    <li><a href="#" onclick="navigateTo('catalog'); return false;">Каталог тестов</a></li>
+                    <li><a href="#" onclick="navigateTo('my-tests'); return false;">Мои тесты</a></li>
+                    <li><a href="#" onclick="navigateTo('create'); return false;">Создать тест</a></li>
+                    <li><a href="#" onclick="navigateTo('ai-create'); return false;">🤖 ИИ Генератор</a></li>
+                </ul>
+                <div class="nav-buttons" id="navButtons">
+                    <button class="btn btn-secondary" onclick="handleLogin()">Вход</button>
+                    <button class="btn btn-primary" onclick="handleSignup()">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Страница: Главная -->
+        <section id="home-page" class="page active">
+            <div class="container">
+                <section class="hero">
+                    <h1>🎯 Создавайте тесты и учитесь вместе</h1>
+                    <p>Платформа для учителей и студентов. Создавайте свои тесты, публикуйте их и проходите тесты других.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="navigateTo('create')">Создать мой первый тест</button>
+                        <button class="btn btn-secondary btn-large" onclick="navigateTo('ai-create')">🤖 Создать с ИИ</button>
+                        <button class="btn btn-secondary btn-large" onclick="navigateTo('catalog')">Смотреть тесты</button>
+                    </div>
+                </section>
+
+                <section class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Создавайте тесты</h3>
+                        <p>Легко создавайте множественные выбор, открытые вопросы и другие типы заданий</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Отслеживайте результаты</h3>
+                        <p>Видьте статистику прохождения тестов и результаты учащихся</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Делитесь тестами</h3>
+                        <p>Публикуйте тесты для одноклассников, школы или для всех пользователей</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Учитесь быстро</h3>
+                        <p>Проходите тесты в своем темпе и получайте мгновенные результаты</p>
+                    </div>
+                </section>
+
+                <section class="stats-section">
+                    <div class="stat">
+                        <h3 id="totalTests">0</h3>
+                        <p>Опубликовано тестов</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Активных пользователей</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="totalCompleted">0</h3>
+                        <p>Пройдено тестов</p>
+                    </div>
+                </section>
+
+                <section class="subjects-section">
+                    <h2>📚 Доступные предметы</h2>
+                    <div class="subjects-grid">
+                        <div class="subject-card">
+                            <div class="subject-icon">📚</div>
+                            <h3>Русский язык</h3>
+                            <p>Развивайте навыки чтения и письма</p>
+                        </div>
+                        <div class="subject-card">
+                            <div class="subject-icon">🔢</div>
+                            <h3>Математика</h3>
+                            <p>От арифметики до алгебры и геометрии</p>
+                        </div>
+                        <div class="subject-card">
+                            <div class="subject-icon">🔬</div>
+                            <h3>Естественные науки</h3>
+                            <p>Биология, химия, физика</p>
+                        </div>
+                        <div class="subject-card">
+                            <div class="subject-icon">🌍</div>
+                            <h3>Общественные науки</h3>
+                            <p>История, география, обществознание</p>
+                        </div>
+                        <div class="subject-card">
+                            <div class="subject-icon">🌐</div>
+                            <h3>Иностранные языки</h3>
+                            <p>Английский, немецкий и другие языки</p>
+                        </div>
+                        <div class="subject-card">
+                            <div class="subject-icon">🎨</div>
+                            <h3>Творчество и искусство</h3>
+                            <p>Развитие творческих способностей</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="testimonials-section">
+                    <h2>💬 Отзывы студентов</h2>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"DARYN - лучшая платформа для обучения! Тесты очень интересные и полезные."</p>
+                            <p class="testimonial-author">- Алексей С., студент</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Как учитель, я благодарен этой платформе. Она помогает мне быстро проверять знания студентов!"</p>
+                            <p class="testimonial-author">- Мария К., учитель</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Создавать тесты просто и быстро! Мои ученики с удовольствием их проходят."</p>
+                            <p class="testimonial-author">- Иван П., преподаватель</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Простой интерфейс, удобный поиск тестов, быстрые результаты. Спасибо разработчикам!"</p>
+                            <p class="testimonial-author">- Екатерина Л., студентка</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- Страница: Каталог тестов -->
+        <section id="catalog-page" class="page">
+            <div class="container">
+                <h2>📚 Каталог опубликованных тестов</h2>
+                
+                <div class="search-section">
+                    <input type="text" id="catalog-search" class="search-input" placeholder="Поиск по названию или предмету...">
+                    <select id="test-filter" class="filter-select">
+                        <option value="">Все предметы</option>
+                        <option value="russian">📚 Русский язык</option>
+                        <option value="math">🔢 Математика</option>
+                        <option value="science">🔬 Естественные науки</option>
+                        <option value="social">🌍 Общественные науки</option>
+                        <option value="english">🌐 Английский язык</option>
+                        <option value="other">📖 Другое</option>
+                    </select>
+                </div>
+
+                <div id="tests-container" class="tests-grid">
+                    <!-- Тесты будут загружены здесь -->
+                </div>
+
+                <div id="noTestsMessage" class="empty-message" style="display: none;">
+                    <p>🔍 Тестов не найдено. Будьте первым, кто создаст тест!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница: Мои тесты -->
+        <section id="my-tests-page" class="page">
+            <div class="container">
+                <div class="section-header">
+                    <h2>📋 Мои созданные тесты</h2>
+                    <button class="btn btn-primary" onclick="navigateTo('create')">+ Создать новый</button>
+                </div>
+
+                <div id="my-tests-container" class="tests-grid">
+                    <!-- Мои тесты будут загружены здесь -->
+                </div>
+
+                <div id="noMyTestsMessage" class="empty-message" style="display: none;">
+                    <p>📝 Вы еще не создали ни одного теста. <a href="#" onclick="navigateTo('create'); return false;">Создайте свой первый тест</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница: Создать тест -->
+        <section id="create-page" class="page">
+            <div class="container">
+                <h2>✏️ Создать новый тест</h2>
+                
+                <div style="background: #e0f2fe; border-left: 4px solid #0284c7; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+                    <strong>💡 Подсказка:</strong> Заполните все поля ниже и убедитесь, что для каждого вопроса отмечен один правильный ответ (отметка ✓). Тест можно значит сохранить черновиком и опубликовать позже.
+                </div>
+
+                <form id="test-creation-form" class="create-test-form">
+                    <div class="form-section">
+                        <h3>📌 Основная информация</h3>
+                        <div class="form-group">
+                            <label>Название теста:</label>
+                            <input type="text" id="test-title" placeholder="Например: Тест по математике 1 класс" maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Описание:</label>
+                            <textarea id="test-description" placeholder="Описание теста..." maxlength="500" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Предмет:</label>
+                                <select id="test-subject">
+                                    <option value="">Выберите предмет</option>
+                                    <option value="russian">📚 Русский язык</option>
+                                    <option value="math">🔢 Математика</option>
+                                    <option value="science">🔬 Естественные науки</option>
+                                    <option value="social">🌍 Общественные науки</option>
+                                    <option value="english">🌐 Английский язык</option>
+                                    <option value="other">📖 Другое</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Уровень сложности:</label>
+                                <select id="test-level">
+                                    <option value="easy">Легкий</option>
+                                    <option value="medium">Средний</option>
+                                    <option value="hard">Сложный</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>❓ Вопросы теста</h3>
+                        <div id="questions-container"></div>
+                        <button type="button" class="btn btn-secondary" id="add-question-btn">+ Добавить вопрос</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>🔒 Параметры опубликования</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="publish-now"> Опубликовать тест сейчас
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" type="button" onclick="navigateTo('home')">Отмена</button>
+                        <button class="btn btn-primary btn-large" type="submit">💾 Сохранить тест</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Страница: ИИ Генератор тестов -->
+        <section id="ai-create-page" class="page">
+            <div class="container">
+                <h2>🤖 ИИ Генератор тестов</h2>
+                
+                <div style="background: #e0f2fe; border-left: 4px solid #0284c7; padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+                    <strong>💡 Как это работает:</strong> Введите описание темы, и ИИ автоматически создаст качественный тест с вопросами и правильными ответами.
+                </div>
+
+                <form id="ai-generation-form" class="create-test-form">
+                    <div class="form-section">
+                        <h3>📌 Информация о тесте</h3>
+                        
+                        <div class="form-group">
+                            <label>Предмет:</label>
+                            <select id="ai-subject" required>
+                                <option value="">Выберите предмет</option>
+                                <option value="russian">📚 Русский язык</option>
+                                <option value="math">🔢 Математика</option>
+                                <option value="science">🔬 Естественные науки</option>
+                                <option value="social">🌍 Общественные науки</option>
+                                <option value="english">🌐 Английский язык</option>
+                                <option value="other">📖 Другое</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Тема/Описание:</label>
+                            <textarea id="ai-topic" placeholder="Например: Переходные металлы, их свойства и применение в промышленности" required maxlength="500" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Количество вопросов:</label>
+                                <select id="ai-question-count">
+                                    <option value="5">5 вопросов</option>
+                                    <option value="10" selected>10 вопросов</option>
+                                    <option value="15">15 вопросов</option>
+                                    <option value="20">20 вопросов</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Уровень сложности:</label>
+                                <select id="ai-level">
+                                    <option value="easy">Легкий</option>
+                                    <option value="medium" selected>Средний</option>
+                                    <option value="hard">Сложный</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="ai-publish-now"> Опубликовать тест сразу
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" type="button" onclick="navigateTo('home')">Отмена</button>
+                        <button class="btn btn-primary btn-large" type="submit">🤖 Сгенерировать тест</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Страница: Прохождение теста -->
+        <section id="take-test-page" class="page">
+            <div class="container">
+                <div id="test-progress-container"></div>
+                <div id="test-question-container"></div>
+            </div>
+        </section>
+
+        <!-- Страница: Результаты -->
+        <section id="results-page" class="page">
+            <div class="container">
+                <div id="results-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Платформа</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Для школ и округов</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Для бизнеса</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Блог</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Вебинары</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Справочный центр</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">О нас</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Социальные сети</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Карьера</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Правовые</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Условия обслуживания</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Политика приватности</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Центр конфиденциальности</a></li>
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Заявление о доступности</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:support@DARYN.ru">Email: support@DARYN.ru</a></li>
+                        <li><a href="tel:+77081058426">Телефон: +7 708 105 84 26</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 DARYN. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно Входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('loginModal').style.display='none'">&times;</span>
+            <h2>🔐 Вход в систему</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Войти</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">
+                Нет аккаунта? <a href="#" onclick="document.getElementById('loginModal').style.display='none'; document.getElementById('registerModal').style.display='block'; return false;">Зарегистрируйтесь</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Модальное окно Регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('registerModal').style.display='none'">&times;</span>
+            <h2>📝 Регистрация</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Полное имя:</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Школа/Вуз:</label>
+                    <input type="text" id="register-school" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Подтвердить пароль:</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">
+                Уже есть аккаунт? <a href="#" onclick="document.getElementById('registerModal').style.display='none'; document.getElementById('loginModal').style.display='block'; return false;">Войдите</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="demo-accounts.js"></script>
+    <script src="DARYN-app.js"></script>
+    <script>
+        // Проверка загрузки функций
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ Страница загружена');
+            console.log('navigateTo:', typeof navigateTo);
+            console.log('handleLogin:', typeof handleLogin);
+            console.log('handleSignup:', typeof handleSignup);
+        });
+    </script>
+</body>
+</html>
